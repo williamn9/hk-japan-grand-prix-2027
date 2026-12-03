@@ -21,6 +21,12 @@ th:last-child,td:last-child{border-right:0}
 .flight span{display:block}
 .pending{margin-top:.8rem}
 .scroll-note{display:block}
+.stay{margin-top:2rem;padding:1.25rem;background:white;border:1px solid var(--line);border-radius:1rem}
+.stay p{margin:0 0 .85rem}
+.stay dl{display:flex;flex-wrap:wrap;gap:.7rem 2rem;margin:0 0 1rem}
+.stay dt{font-weight:700}
+.stay dd{margin:0;color:var(--muted)}
+.stay a{color:var(--green);font-weight:700;text-underline-offset:.2em}
 </style>
 </head>
 <body>
@@ -49,6 +55,17 @@ th:last-child,td:last-child{border-right:0}
 </table>
 </div>
 <p class="pending"><b>待確認</b> · Suet 的返程，以及 Ben 的去程及返程起飛日期與時間。</p>
+</section>
+<section class="stay" aria-labelledby="stay-title">
+<h2 id="stay-title">住宿</h2>
+<p><b>Aoi House</b> · 東京台東區淺草<br>80 平方米整棟住宿 · 3 間睡房 · 1.5 間浴室</p>
+<dl>
+<div><dt>入住</dt><dd><time datetime="2027-02-01T16:00+09:00">2 月 1 日 16:00 起</time></dd></div>
+<div><dt>退房</dt><dd><time datetime="2027-02-04T11:00+09:00">2 月 4 日 11:00 前</time></dd></div>
+<div><dt>住宿人數</dt><dd>7 位成人 · 3 晚</dd></div>
+</dl>
+<p class="note">入住及退房時間以日本時間顯示。</p>
+<a href="https://www.airbnb.com/rooms/888128493510965170">查看 Airbnb 房源</a>
 </section>
 </main>
 </body>
