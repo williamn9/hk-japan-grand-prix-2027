@@ -19,6 +19,7 @@ th:last-child,td:last-child{border-right:0}
 .flight{display:block;border-radius:.55rem;padding:.25rem .15rem;font-size:.875rem;color:#194a39;background:#e0eee6}
 .flight.return{color:#65421a;background:#f8ead8}
 .flight span{display:block}
+.flight.convention{background:#e2edf9;color:#24496c}
 .flight.lodging{background:#ede5f8;color:#4a286d}
 .swim th a{color:var(--green);text-underline-offset:.2em}
 .pending{margin-top:.8rem}
@@ -39,13 +40,14 @@ th:last-child,td:last-child{border-right:0}
 </div></header>
 <main class="wrap">
 <section aria-labelledby="schedule-title">
-<h2 id="schedule-title">航班及住宿日曆</h2>
+<h2 id="schedule-title">航班、住宿及大會日曆</h2>
 <p class="note">日期為 2027 年。航班時區待確認，住宿時間以日本時間顯示。</p>
 <p class="note scroll-note" id="scroll-note">左右滑動可查看所有日期。</p>
-<div class="swim" role="region" aria-label="按日期排列的航班及住宿日曆" tabindex="0">
+<div class="swim" role="region" aria-label="按日期排列的航班、住宿及大會日曆" tabindex="0">
 <table aria-labelledby="schedule-title">
 <thead><tr><th scope="col">隊員</th><th scope="col"><time datetime="2027-01-28">01/28</time></th><th scope="col"><time datetime="2027-01-29">01/29</time></th><th scope="col"><time datetime="2027-01-30">01/30</time></th><th scope="col"><time datetime="2027-01-31">01/31</time></th><th scope="col"><time datetime="2027-02-01">02/01</time></th><th scope="col"><time datetime="2027-02-02">02/02</time></th><th scope="col"><time datetime="2027-02-03">02/03</time></th><th scope="col"><time datetime="2027-02-04">02/04</time></th><th scope="col"><time datetime="2027-02-05">02/05</time></th><th scope="col"><time datetime="2027-02-06">02/06</time></th><th scope="col"><time datetime="2027-02-07">02/07</time></th><th scope="col"><time datetime="2027-02-08">02/08</time></th><th scope="col">待確認</th></tr></thead>
 <tbody>
+<tr><th scope="row"><a href="https://nigaoe-artist.com/2026/06/02/japan-grand-prix-2027-information/">大會</a></th><td></td><td></td><td></td><td></td><td><span class="flight convention">大會</span></td><td><span class="flight convention">大會</span></td><td><span class="flight convention">大會</span></td><td><span class="flight convention">大會</span></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><th scope="row"><a href="#stay-title">Airbnb</a></th><td></td><td></td><td></td><td></td><td><span class="flight lodging"><span>入住</span><time datetime="2027-02-01T16:00+09:00">16:00</time> 起</span></td><td></td><td></td><td><span class="flight lodging"><span>退房</span><time datetime="2027-02-04T11:00+09:00">11:00</time> 前</span></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><th scope="row">Andy</th><td><span class="flight"><span>去程</span><time datetime="2027-01-28T08:15">08:15</time></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="flight return"><span>返程</span><time datetime="2027-02-05T18:00">18:00</time></span></td><td></td><td></td><td></td><td></td></tr>
 <tr><th scope="row">ManGor</th><td></td><td></td><td><span class="flight"><span>去程</span><time datetime="2027-01-30T09:20">09:20</time></span></td><td></td><td></td><td></td><td></td><td><span class="flight return"><span>返程</span><time datetime="2027-02-04T20:55">20:55</time></span></td><td></td><td></td><td></td><td></td><td></td></tr>
