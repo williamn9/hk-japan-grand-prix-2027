@@ -32,13 +32,30 @@ th:last-child,td:last-child{border-right:0}
 .stay a{color:var(--green);font-weight:700;text-underline-offset:.2em}
 .stay-map{display:block;width:100%;height:clamp(16rem,45vw,23rem);margin:1rem 0 .75rem;border:1px solid var(--line);border-radius:.75rem}
 .stay-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1rem,4vw,3rem);align-items:start}
+.countdown{grid-column:2;grid-row:1;margin:0;text-align:right;color:#e2f8ab}
+.hero-copy{grid-column:1;grid-row:1}
+@media(max-width:42rem){
+  .hero{grid-template-columns:1fr}
+  .countdown{grid-column:1;justify-self:end}
+  .hero-copy{grid-row:2}
+}
+.countdown-status{display:block;font-size:clamp(1rem,2vw,1.25rem);font-weight:700}
+.countdown-number{display:inline-block;font-size:clamp(6rem,17vw,13rem);font-weight:850;line-height:.9;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.countdown-unit{font-size:clamp(1.5rem,4vw,3rem);font-weight:750;margin-inline-start:.35em}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="wrap hero">
+<p class="countdown" id="event-countdown" hidden>
+  <span class="countdown-status" id="countdown-status">距離大會開幕</span>
+  <strong class="countdown-number" id="countdown-days"></strong><span class="countdown-unit" id="countdown-unit">天</span>
+</p>
+<div class="hero-copy">
 <p class="event">Japan Grand Prix 2027</p>
 <h1>香港隊航班行程</h1>
 <a href="https://nigaoe-artist.com/2026/06/02/japan-grand-prix-2027-information/">東京似顏繪大賽 · 2 月 1–4 日 · 大會資訊</a>
+</div>
 </div></header>
 <main class="wrap">
 <section aria-labelledby="schedule-title">
@@ -79,5 +96,35 @@ th:last-child,td:last-child{border-right:0}
 </div>
 </section>
 </main>
+<script>
+  const openingDay = Date.UTC(2027, 1, 1);
+  const dayLength = 86_400_000;
+  const japanDate = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tokyo",
+    calendar: "gregory",
+    numberingSystem: "latn",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  });
+
+  function updateCountdown() {
+    const dateParts = Object.fromEntries(
+      japanDate.formatToParts(new Date()).map(({type, value}) => [type, value])
+    );
+    const today = Date.UTC(dateParts.year, dateParts.month - 1, dateParts.day);
+    const days = (openingDay - today) / dayLength;
+    const status = document.getElementById("countdown-status");
+    const number = document.getElementById("countdown-days");
+    const unit = document.getElementById("countdown-unit");
+    status.textContent = days > 0 ? "距離大會開幕" : days === 0 ? "大會今天開幕" : "大會已開幕";
+    number.textContent = days >= 0 ? days : "";
+    unit.hidden = days < 0;
+    document.getElementById("event-countdown").hidden = false;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 30_000);
+</script>
 </body>
 </html>
